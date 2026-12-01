@@ -1,0 +1,15 @@
+name: stanley-app
+services:
+  aplicacion:
+    build: .
+    image: stanley-app
+    container_name: stanley-project
+    ports:
+      - "8033:3000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
+      
